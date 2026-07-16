@@ -9,16 +9,12 @@ export default function HeroMedia() {
       {/* Main Hero Image */}
 
       <Image
-        src="/images/hero/hero.jpg"
-        alt="Bhanupriya Healing Coach"
-        fill
-        priority
-        className="
-          object-cover
-          object-center
-          select-none
-        "
-      />
+  src="/images/hero/hero.jpg"
+  alt="Hero"
+  fill
+  priority
+  className="object-cover object-center object-[50%_20%]"
+/>
 
       {/* Main Overlay */}
 

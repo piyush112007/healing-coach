@@ -2,50 +2,68 @@
 
 import HeroMedia from "./HeroMedia";
 import HeroContent from "./HeroContent";
+import HeroBottomStrip from "./HeroBottomStrip";
 
 export default function Hero() {
   return (
-    <section className="relative h-screen overflow-hidden bg-[#07111C]">
+    <section className="relative bg-[#07111C]">
 
-      <div className="flex h-full">
+      {/* Hero */}
+      <div className="flex min-h-screen">
 
-        {/* LEFT SIDE */}
-        <div className="relative hidden w-[58%] lg:block">
+        {/* Left Image */}
+        <div className="relative hidden w-[60%] lg:block">
           <HeroMedia />
         </div>
 
-        {/* RIGHT SIDE */}
-       <div
-  className="
-    relative
-    flex
-    w-full
-    items-center
-    bg-transparent
-    lg:w-[42%]
-  "
->
+        {/* Right Content */}
+        <div className="relative flex w-full items-center lg:w-[40%]">
 
-          {/* Decorative Gradient */}
+          {/* Background Gradient */}
           <div
-  className="
-    absolute
-    inset-0
-    bg-gradient-to-l
-    from-[#07111C]/40
-    via-[#07111C]/15
-    to-transparent
-  "
-/>
+            className="
+              absolute
+              inset-0
+              bg-gradient-to-l
+              from-[#07111C]/45
+              via-[#07111C]/20
+              to-transparent
+            "
+          />
 
-
-          {/* Content */}
-          <div className="relative z-10 flex h-full w-full items-center px-12 md:px-20 lg:px-24 xl:px-28">
-  <HeroContent />
-</div>
+          {/* Hero Content */}
+          <div
+            className="
+              relative
+              z-10
+              flex
+              w-full
+              items-center
+              px-10
+              py-24
+              md:px-16
+              lg:px-20
+              xl:px-24
+            "
+          >
+            <HeroContent />
+          </div>
 
         </div>
 
+      </div>
+
+      {/* Floating YouTube Cards */}
+      <div
+        className="
+          relative
+          z-30
+          w-full
+          -translate-y-20
+          pb-20
+        "
+      >
+        <HeroBottomStrip />
       </div>
 
     </section>

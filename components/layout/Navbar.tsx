@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -7,14 +8,43 @@ const navItems = [
   { label: "ABOUT", href: "#" },
   { label: "SERVICES", href: "#" },
   { label: "COURSES", href: "#" },
-  { label: "RETREATS", href: "#" },
+  { label: "TAROT", href: "#" },
+  { label: "CRYSTALS", href: "#" },
   { label: "CONTACT", href: "#" },
 ];
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <nav className="mx-auto grid h-[82px] max-w-[1800px] grid-cols-12 items-center px-8 lg:px-14 xl:px-20">
+    <header
+      className={`
+        fixed
+        inset-x-0
+        top-0
+        z-50
+        transition-all
+        duration-500
+        ${
+          scrolled
+            ? "bg-[#07111C]/80 backdrop-blur-xl shadow-lg"
+            : "bg-transparent"
+        }
+      `}
+    >
+      <nav className="mx-auto grid h-[68px] max-w-[1800px] grid-cols-12 items-center px-6 lg:px-10 xl:px-14">
 
         {/* Logo */}
         <div className="col-span-3">
@@ -26,7 +56,7 @@ export default function Navbar() {
               height={100}
               priority
               className="
-                h-[90px]
+                h-[76px]
                 w-auto
                 object-contain
                 brightness-125
@@ -41,7 +71,6 @@ export default function Navbar() {
         {/* Navigation */}
         <div className="col-span-6 hidden justify-center lg:flex">
           <ul className="flex items-center gap-14">
-
             {navItems.map((item) => (
               <li key={item.label}>
                 <Link
@@ -77,7 +106,6 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
-
           </ul>
         </div>
 
@@ -122,9 +150,10 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile */}
         <div className="col-span-9 flex justify-end lg:hidden">
           <button
+            aria-label="Open Menu"
             className="
               flex
               h-11
@@ -137,7 +166,6 @@ export default function Navbar() {
               bg-white/10
               text-white
             "
-            aria-label="Open menu"
           >
             ☰
           </button>
