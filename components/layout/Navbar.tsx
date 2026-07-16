@@ -5,12 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 const navItems = [
-  { label: "ABOUT", href: "#" },
-  { label: "SERVICES", href: "#" },
-  { label: "COURSES", href: "#" },
-  { label: "TAROT", href: "#" },
-  { label: "CRYSTALS", href: "#" },
-  { label: "CONTACT", href: "#" },
+  { label: "ABOUT", id: "about" },
+  { label: "SERVICES", id: "services" },
+  { label: "COURSES", id: "courses" },
+  { label: "TAROT", id: "tarot" },
+  { label: "CRYSTALS", id: "crystals" },
+  { label: "CONTACT", id: "contact" },
 ];
 
 export default function Navbar() {
@@ -22,11 +22,28 @@ export default function Navbar() {
     };
 
     handleScroll();
-
     window.addEventListener("scroll", handleScroll);
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleScrollTo = (id: string) => {
+    const section = document.getElementById(id);
+
+    if (!section) return;
+
+    const navbarHeight = 68;
+
+    const y =
+      section.getBoundingClientRect().top +
+      window.pageYOffset -
+      navbarHeight;
+
+    window.scrollTo({
+      top: y,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <header
@@ -71,13 +88,16 @@ export default function Navbar() {
         {/* Navigation */}
         <div className="col-span-6 hidden justify-center lg:flex">
           <ul className="flex items-center gap-14">
+
             {navItems.map((item) => (
               <li key={item.label}>
-                <Link
-                  href={item.href}
+                <button
+                  type="button"
+                  onClick={() => handleScrollTo(item.id)}
                   className="
                     group
                     relative
+                    bg-transparent
                     text-[13px]
                     font-medium
                     uppercase
@@ -103,9 +123,10 @@ export default function Navbar() {
                       group-hover:w-full
                     "
                   />
-                </Link>
+                </button>
               </li>
             ))}
+
           </ul>
         </div>
 
