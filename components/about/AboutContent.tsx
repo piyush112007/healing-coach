@@ -2,60 +2,58 @@
 
 export default function AboutContent() {
   return (
-    <div>
+    <div className="max-w-2xl">
+      {/* Section Label */}
+      <div className="mb-10 flex items-center gap-4">
+        <div className="h-14 w-[2px] rounded-full bg-[#D4AF37]" />
 
-      <p
-        className="
-          mb-6
-          text-sm
-          font-medium
-          uppercase
-          tracking-[0.45em]
-          text-[#B98C22]
-        "
-      >
-        ABOUT BHANUPRIYA
-      </p>
+        <p className="text-xs font-medium uppercase tracking-[0.45em] text-[#D4AF37] md:text-sm">
+          ABOUT BHANUPRIYA
+        </p>
+      </div>
 
-      <h2
-        className="
-          text-6xl
-          font-light
-          leading-[1.05]
-          text-[#07111C]
-          lg:text-7xl
-        "
-      >
-        Hi,
-        <br />
+      {/* Heading */}
+      <h2 className="font-serif leading-[0.9]">
+        <span className="block text-5xl font-light text-white sm:text-6xl lg:text-7xl">
+          Hi,
+        </span>
 
-        <span className="font-semibold text-[#C89A2A]">
-          I'm Bhanupriya.
+        <span className="mt-2 block text-5xl font-light text-white sm:text-6xl lg:text-7xl">
+          I'm
+        </span>
+
+        <span className="mt-3 block text-6xl font-semibold text-[#D4AF37] sm:text-7xl lg:text-8xl xl:text-[5.6rem]">
+          Bhanupriya.
         </span>
       </h2>
 
-      <div className="mt-10 max-w-xl space-y-8">
+      {/* Lead Paragraph */}
+      <p className="mt-12 text-xl font-light leading-relaxed text-white/95 md:text-2xl">
+        For over fifteen years, I have dedicated my life to the sacred arts of
+        Reiki healing, Tarot divination, and spiritual mentorship.
+      </p>
 
-        <p className="text-[22px] leading-10 text-[#2B2B2B]">
-          For over fifteen years, I have dedicated my life to the sacred arts
-          of Reiki healing, Tarot divination, and spiritual mentorship.
-        </p>
-
-        <p className="text-lg leading-9 text-[#565656]">
+      {/* Body */}
+      <div className="mt-10 space-y-6">
+        <p className="text-base leading-8 text-white/70 md:text-lg">
           What began as a deeply personal journey has evolved into a lifelong
           mission of helping others reconnect with their inner strength,
-          clarity, and peace.
+          clarity, and peace. Every individual deserves a space where healing
+          feels safe, empowering, and transformative.
         </p>
 
-        <p className="text-lg leading-9 text-[#565656]">
+        <p className="text-base leading-8 text-white/70 md:text-lg">
+          By blending the timeless wisdom of Reiki, Tarot, and spiritual
+          practices with compassionate guidance, I help people navigate life's
+          challenges with confidence, balance, and renewed purpose.
+        </p>
+
+        <p className="text-base leading-8 text-white/70 md:text-lg">
           Every healing session, every course, and every spiritual practice is
-          guided by compassion, intuition, and timeless wisdom. My goal is to
-          create a safe space where transformation feels natural, empowering,
-          and deeply personal.
+          infused with intention, intuition, and genuine care—creating an
+          experience that nurtures the mind, body, and soul.
         </p>
-
       </div>
-
     </div>
   );
 }
