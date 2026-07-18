@@ -1,6 +1,7 @@
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/hero/Hero";
-import About from "../components/about/About";
+import Crystals from "../components/crystals/Crystals";
+import Services from "../components/services/Services";
 
 export default function Home() {
   return (
@@ -10,9 +11,11 @@ export default function Home() {
 
       <Hero />
 
-      <div className="h-24 bg-[#07111C]" />
+      {/* <div className="h-24 bg-[#07111C]" /> */}
 
-      <About />
+      <Crystals />
+      
+      <Services />
 
     </main>
   );

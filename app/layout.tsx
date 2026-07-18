@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
+import Footer from "../components/layout/Footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -67,18 +68,19 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-  className={`
-    ${inter.variable}
-    ${cormorant.variable}
-    bg-[#07111C]
-    text-white
-    antialiased
-    overflow-x-hidden
-    selection:bg-[#D4AF37]/30
-    selection:text-black
-  `}
->
+        className={`
+          ${inter.variable}
+          ${cormorant.variable}
+          bg-[#07111C]
+          text-white
+          antialiased
+          overflow-x-hidden
+          selection:bg-[#D4AF37]/30
+          selection:text-black
+        `}
+      >
         {children}
+        <Footer />
       </body>
     </html>
   );

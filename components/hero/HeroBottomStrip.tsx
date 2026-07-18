@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FaYoutube } from "react-icons/fa";
 
 const videos = [
   { id: "1k2D_Ro1nq0" },
@@ -68,10 +69,10 @@ export default function HeroBottomStrip() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
             {/* Play Button */}
-            <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-lg transition-transform duration-300 group-hover:scale-110">
+            <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/20 backdrop-blur-md border border-[#D4AF37] shadow-lg opacity-0 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="ml-0.5 h-4 w-4 text-black"
+                className="ml-0.5 h-4 w-4 text-[#D4AF37]"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -80,8 +81,8 @@ export default function HeroBottomStrip() {
             </div>
 
             {/* YouTube Badge */}
-            <div className="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-              YouTube
+            <div className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#FF0000] text-white shadow-md">
+              <FaYoutube size={16} />
             </div>
           </a>
         ))}
