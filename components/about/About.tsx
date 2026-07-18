@@ -19,14 +19,14 @@ export default function About() {
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-8 sm:px-12 md:px-16 xl:px-20">
         {/* Hero */}
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left */}
-          <div className="flex justify-center lg:justify-start overflow-hidden" style={{ paddingLeft: '2rem' }}>
+          <div className="flex justify-center lg:justify-start overflow-hidden px-8 lg:px-12">
             <AboutContent />
           </div>
 
           {/* Right */}
-          <div className="flex justify-center lg:justify-end overflow-hidden" style={{ paddingRight: '2rem' }}>
+          <div className="flex justify-center lg:justify-end overflow-hidden">
             <AboutImage />
           </div>
         </div>

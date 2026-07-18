@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import ChakraMandala from "../about/ChakraMandala";
 
 const servicesData = [
   {
@@ -28,31 +29,31 @@ const servicesData = [
 export default function Services() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % servicesData.length);
-    }, 5000); // Change every 5 seconds
-    return () => clearInterval(interval);
-  }, []);
-
   const currentService = servicesData[currentIndex];
 
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-[#07111C]"
-      style={{ paddingTop: '8rem', paddingBottom: '8rem' }}
+      className="relative overflow-x-clip overflow-y-visible bg-[#07111C] mt-16 lg:mt-32 min-h-[750px] flex items-center py-20 lg:py-32"
     >
       {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
         <div className="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/5 blur-[180px]" />
       </div>
 
+      {/* Interactive Chakra/Mandala on Right Edge */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-20">
+        <ChakraMandala 
+          className="w-[450px] h-[450px] lg:w-[750px] lg:h-[750px] opacity-100" 
+          onClick={() => setCurrentIndex((prevIndex) => (prevIndex + 1) % servicesData.length)}
+        />
+      </div>
+
       <div className="relative z-10 mx-auto px-6 sm:px-12 md:px-16 xl:px-20" style={{ maxWidth: '1440px' }}>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24">
+        <div className="flex flex-col items-center justify-center">
 
           {/* Left - Content */}
-          <div className="flex flex-col justify-center lg:items-start items-center text-center lg:text-left h-full min-h-[400px] order-2 lg:order-1 w-full">
+          <div className="flex flex-col justify-center items-center text-center h-full min-h-[400px] w-full">
             <div className="flex-1 flex flex-col justify-center w-full services-text-container">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -73,7 +74,7 @@ export default function Services() {
               </AnimatePresence>
 
               {/* Action Area - CTA & Indicators */}
-              <div className="flex flex-col lg:items-start items-center" style={{ marginTop: '2rem', gap: '2rem' }}>
+              <div className="flex flex-col items-center" style={{ marginTop: '2rem', gap: '2rem' }}>
                 <style>{`
                   .services-text-container {
                     max-width: 100%;
@@ -85,7 +86,7 @@ export default function Services() {
                   }
                   .services-desc {
                     font-size: 1rem;
-                    padding: 0 1rem;
+                    padding: 0 2rem;
                   }
                   .chakra-bg {
                     width: 320px;
@@ -112,15 +113,15 @@ export default function Services() {
                   }
                   @media (min-width: 1024px) {
                     .services-text-container {
-                      max-width: 36rem;
-                      padding-left: 4rem;
+                      max-width: 48rem;
+                      margin: 0 auto;
                     }
                     .services-title {
                       font-size: 4.5rem;
                     }
                     .services-desc {
                       font-size: 1.25rem;
-                      padding: 0;
+                      padding: 0 6rem;
                     }
                     .chakra-bg {
                       width: 450px;
@@ -141,58 +142,7 @@ export default function Services() {
                   Contact us
                 </button>
 
-                {/* Carousel Indicators */}
-                <div className="flex gap-2">
-                  {servicesData.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentIndex(index)}
-                      className={`h-2 rounded-full transition-all duration-500 ${index === currentIndex ? "w-8 bg-[#D4AF37]" : "w-2 bg-[#D4AF37]/30 hover:bg-[#D4AF37]/60"
-                        }`}
-                      aria-label={`Go to slide ${index + 1}`}
-                    />
-                  ))}
-                </div>
               </div>
-            </div>
-          </div>
-
-          {/* Right - Visuals */}
-          <div className="relative flex justify-center items-center order-1 lg:order-2 mt-8 lg:mt-0">
-            {/* Rotating Chakra Background */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-              className="absolute rounded-full overflow-hidden opacity-50 chakra-bg border-2 border-[#D4AF37]"
-            >
-              <Image
-                src="/images/Crystals/Chakra.jpg"
-                alt="Chakra Mandala"
-                fill
-                sizes="(max-width: 768px) 350px, 450px"
-                className="object-cover"
-              />
-            </motion.div>
-
-            {/* Service Image Carousel */}
-            <div className="relative z-10 chakra-img-container">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentService.id}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.5 }}
-                  className="relative w-full h-full"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={currentService.image}
-                    alt={currentService.name}
-                    className="object-contain w-full h-full drop-shadow-2xl"
-                  />
-                </motion.div>
-              </AnimatePresence>
             </div>
           </div>
 
