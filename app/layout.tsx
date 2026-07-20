@@ -71,7 +71,7 @@ export default function RootLayout({
         className={`
           ${inter.variable}
           ${cormorant.variable}
-          bg-[#07111C]
+          bg-[#0f171d]
           text-white
           antialiased
           overflow-x-clip

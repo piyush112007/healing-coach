@@ -40,13 +40,10 @@ export default function Crystals() {
   return (
     <section
       id="crystals"
-      className="relative overflow-hidden bg-[#07111C]"
-      style={{ paddingTop: '4rem', paddingBottom: '2rem' }}
+      className="relative overflow-hidden bg-[#0f171d]"
+      style={{ paddingTop: '3rem', paddingBottom: '7rem' }}
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute right-1/2 top-1/2 h-[900px] w-[900px] translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/5 blur-[180px]" />
-      </div>
+
 
       <div className="relative z-10 mx-auto px-6 sm:px-12 md:px-16 xl:px-20" style={{ maxWidth: '1440px' }}>
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24">
@@ -57,13 +54,13 @@ export default function Crystals() {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-              className="absolute rounded-full overflow-hidden opacity-50 chakra-bg border-2 border-[#D4AF37]"
+              className="absolute rounded-full overflow-hidden opacity-80 chakra-bg "
             >
               <Image
-                src="/images/Crystals/Chakra.jpg"
+                src="/images/Chakra-Photoroom.png"
                 alt="Chakra Mandala"
                 fill
-                sizes="(max-width: 768px) 350px, 450px"
+                sizes="(max-width: 768px) 450px, 750px"
                 className="object-cover"
               />
             </motion.div>
@@ -127,8 +124,8 @@ export default function Crystals() {
                     padding: 0 1rem;
                   }
                   .chakra-bg {
-                    width: 320px;
-                    height: 320px;
+                    width: 360px;
+                    height: 360px;
                   }
                   .chakra-img-container {
                     width: 220px;
@@ -162,8 +159,8 @@ export default function Crystals() {
                       padding: 0;
                     }
                     .chakra-bg {
-                      width: 450px;
-                      height: 450px;
+                      width: 550px;
+                      height: 550px;
                     }
                     .chakra-img-container {
                       width: 300px;

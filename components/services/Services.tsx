@@ -42,12 +42,9 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-x-clip overflow-y-visible bg-[#07111C] mt-16 lg:mt-32 min-h-[600px] flex items-center pt-20 lg:pt-32 pb-4 lg:pb-8"
+      className="relative overflow-x-clip overflow-y-visible bg-[#0f171d] mt-16 lg:mt-32 min-h-[600px] flex items-center pt-20 lg:pt-32 pb-4 lg:pb-8"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        <div className="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/5 blur-[180px]" />
-      </div>
+
 
       {/* Interactive Chakra/Mandala on Right Edge */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-20 pointer-events-none">

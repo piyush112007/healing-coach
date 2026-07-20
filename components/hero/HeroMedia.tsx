@@ -43,8 +43,8 @@ export default function HeroMedia() {
           right-0
           w-1/3
           bg-gradient-to-l
-          from-[#07111C]
-          via-[#07111C]/60
+          from-[#0f171d]
+          via-[#0f171d]/60
           to-transparent
         "
       />
@@ -59,28 +59,13 @@ export default function HeroMedia() {
           h-40
           w-full
           bg-gradient-to-t
-          from-[#07111C]
-          via-[#07111C]/20
+          from-[#0f171d]
+          via-[#0f171d]/20
           to-transparent
         "
       />
 
-      {/* Premium Gold Glow */}
 
-      <div
-        className="
-          absolute
-          left-[20%]
-          top-1/2
-          h-[500px]
-          w-[500px]
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-[#D4AF37]/10
-          blur-[160px]
-        "
-      />
 
       {/* Luxury Vignette */}
 
