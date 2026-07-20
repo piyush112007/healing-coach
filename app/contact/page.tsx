@@ -1,5 +1,5 @@
 import Navbar from "../../components/layout/Navbar";
-import Contact from "../../components/sections/Contact";
+import Contact from "../../components/contact/Contact";
 
 export default function ContactPage() {
   return (
