@@ -8,12 +8,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 
 const navItems = [
-  { label: "ABOUT", id: "about" },
-  { label: "SERVICES", id: "services" },
-  { label: "COURSES", id: "courses" },
-  { label: "TAROT", id: "tarot" },
-  { label: "CRYSTALS", id: "crystals" },
-  { label: "CONTACT", id: "contact" },
+  { label: "ABOUT", id: "about", href: "/about" },
+  { label: "SERVICES", id: "services", href: "/#services" },
+  { label: "COURSES", id: "courses", href: "/courses" },
+  { label: "TAROT", id: "tarot", href: "/tarot" },
+  { label: "CRYSTALS", id: "crystals", href: "/#crystals" },
+  { label: "CONTACT", id: "contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -80,7 +80,7 @@ export default function Navbar() {
                 return (
                 <li key={item.label}>
                   <Link
-                    href={`/${item.id}`}
+                    href={item.href}
                     className={`
                       group
                       relative
@@ -238,7 +238,7 @@ export default function Navbar() {
                 return (
                 <Link
                   key={item.label}
-                  href={`/${item.id}`}
+                  href={item.href}
                   onClick={() => setIsMenuOpen(false)}
                   className={`
                     text-xl

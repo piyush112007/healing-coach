@@ -74,7 +74,7 @@ export default function RootLayout({
           bg-[#07111C]
           text-white
           antialiased
-          overflow-x-hidden
+          overflow-x-clip
           selection:bg-[#D4AF37]/30
           selection:text-black
         `}
