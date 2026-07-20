@@ -42,7 +42,8 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-x-clip overflow-y-visible bg-[#0f171d] mt-16 lg:mt-32 min-h-[600px] flex items-center pt-20 lg:pt-32 pb-4 lg:pb-8"
+      className="relative overflow-x-clip overflow-y-visible bg-[#07111C] min-h-[600px] flex items-center pt-32 lg:pt-48 pb-4 lg:pb-8"
+      style={{ marginTop: '90px' }}
     >
 
 

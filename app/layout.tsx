@@ -71,7 +71,7 @@ export default function RootLayout({
         className={`
           ${inter.variable}
           ${cormorant.variable}
-          bg-[#0f171d]
+          bg-[#07111C]
           text-white
           antialiased
           overflow-x-clip
@@ -79,7 +79,11 @@ export default function RootLayout({
           selection:text-black
         `}
       >
-        {children}
+        <div className="fixed top-0 left-0 w-[500px] h-[500px] bg-[#D4AF37]/15 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" />
+        <div className="fixed bottom-0 right-0 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 pointer-events-none z-0" />
+        <div className="relative z-10">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

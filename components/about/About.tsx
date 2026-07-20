@@ -4,17 +4,19 @@ import AboutContent from "./AboutContent";
 import AboutImage from "./AboutImage";
 import AboutStats from "./AboutStats";
 
+import styles from './About.module.css';
+
 export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#0f171d] py-20 lg:py-32 scroll-mt-28" style={{ paddingTop: '4rem' }}
+      className={`relative overflow-hidden bg-[#07111C] py-20 lg:py-32 scroll-mt-28 ${styles.aboutSection}`}
     >
-      <div className="relative z-10 mx-auto max-w-[1250px] px-8 sm:px-12 md:px-16 xl:px-20">
+      <div className="relative z-10 w-full px-[15px]">
         {/* Hero */}
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left */}
-          <div className="flex justify-center lg:justify-start overflow-hidden px-8 lg:px-12">
+          <div className="flex justify-center lg:justify-start overflow-hidden">
             <AboutContent />
           </div>
 
@@ -25,7 +27,7 @@ export default function About() {
         </div>
 
         {/* Stats */}
-        <div style={{ marginTop: '40px', paddingRight: '2rem', paddingLeft: '2rem' }} className="mx-auto">
+        <div className={`mx-auto ${styles.statsContainer}`}>
           <AboutStats />
         </div>
       </div>

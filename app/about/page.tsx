@@ -3,7 +3,7 @@ import About from "../../components/about/About";
 
 export default function AboutPage() {
   return (
-    <main className="overflow-hidden bg-[#0f171d] min-h-screen">
+    <main className="overflow-hidden bg-[#07111C] min-h-screen">
       <Navbar />
       <About />
     </main>

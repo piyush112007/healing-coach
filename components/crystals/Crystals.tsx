@@ -40,7 +40,7 @@ export default function Crystals() {
   return (
     <section
       id="crystals"
-      className="relative overflow-hidden bg-[#0f171d]"
+      className="relative overflow-hidden bg-[#07111C]"
       style={{ paddingTop: '3rem', paddingBottom: '7rem' }}
     >
 

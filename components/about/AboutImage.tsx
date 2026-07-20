@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function AboutImage() {
   return (
     <div className="flex w-full justify-center lg:justify-end">
-      <div className="relative w-full max-w-[650px] lg:max-w-[750px]">
+      <div className="relative w-full lg:max-w-full">
         {/* Background Glow */}
         <div className="absolute -inset-4 rounded-[32px] bg-[#D4AF37]/10 blur-2xl" />
 

@@ -9,10 +9,10 @@ import { FiMenu, FiX } from "react-icons/fi";
 
 const navItems = [
   { label: "ABOUT", id: "about", href: "/about" },
-  { label: "SERVICES", id: "services", href: "/#services" },
+  { label: "SERVICES", id: "services", href: "/services" },
   { label: "COURSES", id: "courses", href: "/courses" },
   { label: "TAROT", id: "tarot", href: "/tarot" },
-  { label: "CRYSTALS", id: "crystals", href: "/#crystals" },
+  { label: "CRYSTALS", id: "crystals", href: "/crystals" },
   { label: "CONTACT", id: "contact", href: "/contact" },
 ];
 
@@ -43,7 +43,7 @@ export default function Navbar() {
           transition-all
           duration-500
           ${scrolled || isMenuOpen
-            ? "bg-[#0f171d]/90 backdrop-blur-xl shadow-lg"
+            ? "bg-[#07111C]/90 backdrop-blur-xl shadow-lg"
             : "bg-transparent"
           }
         `}
@@ -209,7 +209,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[60] bg-[#0f171d] lg:hidden flex flex-col h-screen overflow-y-auto"
+            className="fixed inset-0 z-[60] bg-[#07111C] lg:hidden flex flex-col h-screen overflow-y-auto"
           >
             {/* Overlay Header */}
             <div className="flex h-[68px] items-center justify-between px-6 shrink-0 mt-2">

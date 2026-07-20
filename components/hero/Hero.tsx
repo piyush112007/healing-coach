@@ -6,7 +6,7 @@ import HeroBottomStrip from "./HeroBottomStrip";
 
 export default function Hero() {
   return (
-    <section className="relative bg-[#0f171d]">
+    <section className="relative bg-[#07111C]">
 
       {/* Hero */}
       <div className="flex min-h-screen">
@@ -25,8 +25,8 @@ export default function Hero() {
               absolute
               inset-0
               bg-gradient-to-l
-              from-[#0f171d]/45
-              via-[#0f171d]/20
+              from-[#07111C]/45
+              via-[#07111C]/20
               to-transparent
             "
           />

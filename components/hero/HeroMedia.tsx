@@ -43,8 +43,8 @@ export default function HeroMedia() {
           right-0
           w-1/3
           bg-gradient-to-l
-          from-[#0f171d]
-          via-[#0f171d]/60
+          from-[#07111C]
+          via-[#07111C]/60
           to-transparent
         "
       />
@@ -59,8 +59,8 @@ export default function HeroMedia() {
           h-40
           w-full
           bg-gradient-to-t
-          from-[#0f171d]
-          via-[#0f171d]/20
+          from-[#07111C]
+          via-[#07111C]/20
           to-transparent
         "
       />

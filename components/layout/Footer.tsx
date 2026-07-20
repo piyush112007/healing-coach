@@ -3,7 +3,7 @@ import { FaYoutube, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaHeart } from "rea
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0f171d]  border-t border-white/5 mt-20 relative overflow-hidden font-sans">
+    <footer className="bg-[#07111C]  border-t border-white/5 mt-20 relative overflow-hidden font-sans">
       <div className="relative z-10 mx-auto w-full" style={{ paddingLeft: '2rem', padding: '3rem' }}>
 
         {/* Top Section */}

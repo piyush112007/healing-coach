@@ -2,7 +2,7 @@
 
 export default function AboutContent() {
   return (
-    <div className="max-w-[600px]">
+    <div className="w-full lg:max-w-full">
       
       {/* Section Label */}
       <div className="mb-6 flex items-center gap-4">
@@ -28,13 +28,13 @@ export default function AboutContent() {
 
 
       {/* Lead Paragraph */}
-      <p className="mt-6 px-4 md:px-8 text-lg font-light leading-relaxed text-white/90 sm:text-xl md:text-[22px]">
+      <p className="mt-6 text-lg font-light leading-relaxed text-white/90 sm:text-xl md:text-[22px]">
         For over fifteen years, I have dedicated my life to the sacred arts of
         Reiki healing, Tarot divination, and spiritual mentorship.
       </p>
 
       {/* Body */}
-      <div className="mt-6 space-y-5 px-4 md:px-8">
+      <div className="mt-6 space-y-5">
         <p className="text-sm font-light leading-relaxed text-white/70 sm:text-base">
           What began as a personal journey of healing has blossomed into a lifelong
           mission—to guide others toward discovering their inner light, emotional
