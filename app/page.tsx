@@ -1,21 +1,27 @@
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/hero/Hero";
-import Crystals from "../components/crystals/Crystals";
 import Services from "../components/services/Services";
+import Crystals from "../components/crystals/Crystals";
+import FAQ from "../components/faq/FAQ";
+import Contact from "../components/contact/Contact";
 
 export default function Home() {
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-x-clip bg-[#0f171d] min-h-screen">
 
       <Navbar />
 
       <Hero />
 
-      {/* <div className="h-24 bg-[#07111C]" /> */}
-
-      <Crystals />
-      
       <Services />
+
+      <div className="pt-24 pb-24">
+        <Crystals />
+      </div>
+
+      <FAQ />
+
+      <Contact />
 
     </main>
   );

@@ -3,23 +3,22 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 
 const navItems = [
-  { label: "ABOUT", id: "about" },
-  { label: "SERVICES", id: "services" },
-  { label: "COURSES", id: "courses" },
-  { label: "TAROT", id: "tarot" },
-  { label: "CRYSTALS", id: "crystals" },
-  { label: "CONTACT", id: "contact" },
+  { label: "ABOUT", id: "about", href: "/about" },
+  { label: "SERVICES", id: "services", href: "/#services" },
+  { label: "COURSES", id: "courses", href: "/courses" },
+  { label: "TAROT", id: "tarot", href: "/tarot" },
+  { label: "CRYSTALS", id: "crystals", href: "/#crystals" },
+  { label: "CONTACT", id: "contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -33,36 +32,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleScrollTo = (id: string) => {
-    setIsMenuOpen(false); // Close menu if open
-
-    if (id === "about") {
-      router.push("/about");
-      return;
-    }
-
-    if (pathname !== "/") {
-      router.push(`/#${id}`);
-      return;
-    }
-
-    const section = document.getElementById(id);
-
-    if (!section) return;
-
-    const navbarHeight = 68;
-
-    const y =
-      section.getBoundingClientRect().top +
-      window.pageYOffset -
-      navbarHeight;
-
-    window.scrollTo({
-      top: y,
-      behavior: "smooth",
-    });
-  };
-
   return (
     <>
       <header
@@ -74,7 +43,7 @@ export default function Navbar() {
           transition-all
           duration-500
           ${scrolled || isMenuOpen
-            ? "bg-[#07111C]/90 backdrop-blur-xl shadow-lg"
+            ? "bg-[#0f171d]/90 backdrop-blur-xl shadow-lg"
             : "bg-transparent"
           }
         `}
@@ -106,12 +75,13 @@ export default function Navbar() {
           {/* Navigation */}
           <div className="hidden lg:flex">
             <ul className="flex items-center gap-6 xl:gap-10 2xl:gap-14">
-              {navItems.map((item) => (
+              {navItems.map((item) => {
+                const isActive = pathname === `/${item.id}`;
+                return (
                 <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleScrollTo(item.id)}
-                    className="
+                  <Link
+                    href={item.href}
+                    className={`
                       group
                       relative
                       bg-transparent
@@ -119,29 +89,27 @@ export default function Navbar() {
                       font-medium
                       uppercase
                       tracking-[0.2em] xl:tracking-[0.30em]
-                      text-white
                       transition-all
                       duration-300
-                      hover:text-[#D4AF37]
-                    "
+                      ${isActive ? "text-[#D4AF37]" : "text-white hover:text-[#D4AF37]"}
+                    `}
                   >
                     {item.label}
                     <span
-                      className="
+                      className={`
                         absolute
                         left-0
                         -bottom-2
                         h-px
-                        w-0
                         bg-[#D4AF37]
                         transition-all
                         duration-300
-                        group-hover:w-full
-                      "
+                        ${isActive ? "w-full" : "w-0 group-hover:w-full"}
+                      `}
                     />
-                  </button>
+                  </Link>
                 </li>
-              ))}
+              )})}
             </ul>
           </div>
 
@@ -241,7 +209,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[60] bg-[#07111C] lg:hidden flex flex-col h-screen overflow-y-auto"
+            className="fixed inset-0 z-[60] bg-[#0f171d] lg:hidden flex flex-col h-screen overflow-y-auto"
           >
             {/* Overlay Header */}
             <div className="flex h-[68px] items-center justify-between px-6 shrink-0 mt-2">
@@ -265,23 +233,28 @@ export default function Navbar() {
             </div>
 
             <div className="flex flex-col items-center justify-center flex-1 gap-8 px-6 pb-20">
-              {navItems.map((item) => (
-                <button
+              {navItems.map((item) => {
+                const isActive = pathname === `/${item.id}`;
+                return (
+                <Link
                   key={item.label}
-                  type="button"
-                  onClick={() => handleScrollTo(item.id)}
-                  className="
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`
                     text-xl
                     font-medium
                     uppercase
                     tracking-widest
-                    text-white
-                    hover:text-[#D4AF37]
-                  "
+                    relative
+                    ${isActive ? "text-[#D4AF37]" : "text-white hover:text-[#D4AF37]"}
+                  `}
                 >
                   {item.label}
-                </button>
-              ))}
+                  {isActive && (
+                    <span className="absolute left-0 -bottom-2 h-px w-full bg-[#D4AF37]" />
+                  )}
+                </Link>
+              )})}
 
               <div className="mt-8 flex flex-col gap-6 items-center w-full max-w-sm">
                 <Link
